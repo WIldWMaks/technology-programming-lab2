@@ -1,4 +1,5 @@
 #include "train.h"
+#include "file.h"
 #include <fcntl.h>
 #include <io.h>
 #include <clocale>
@@ -77,8 +78,8 @@ int main() {
         try {
             wcout << L"\n1. Добавить   2. Изменить   3. Удалить\n"
                   << L"4. Расписание   5. Поезда после времени\n"
-                  << L"0. Выход\n";
-            int cmd = input(L"Выбор: ", 0, 5);
+                  << L"6. Слова до 4 букв   0. Выход\n";
+            int cmd = input(L"Выбор: ", 0, 6);
             if (cmd == 0) break;
             if (cmd == 1) add(a, n);
             if (cmd == 2 || cmd == 3) {
@@ -100,6 +101,13 @@ int main() {
             if (cmd == 5) {
                 wcout << L"Позже (ЧЧ:ММ): ";
                 show(a, n, readTime(wcin));
+            }
+            if (cmd == 6) {
+                wcout << L"Имя файла: ";
+                wstring name;
+                getline(wcin, name);
+                int count = countWords(name);
+                wcout << L"Слов длиной до 4 букв: " << count << '\n';
             }
         } catch (const wstring& error) {
             if (wcin) wcout << L"Ошибка: " << error << '\n';
